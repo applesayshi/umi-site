@@ -454,8 +454,6 @@ collections:
             fields:
               - { label: Title, name: title, widget: string }
               - { label: Text, name: text, widget: text }
-              - { label: Free events note, name: freeNote, widget: text }
-              - { label: Rates, name: rates, widget: list, fields: [{ label: Set length, name: length, widget: string }, { label: Price, name: price, widget: string }] }
               - { label: Request link, name: requestUrl, widget: string, required: false, hint: Leave empty to use the contact form. }
           - label: Rentals
             name: rentals

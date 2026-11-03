@@ -6,7 +6,6 @@ import ArtBackdrop from '../components/ui/ArtBackdrop.astro';
 import Steps from '../components/ui/Steps.astro';
 import Icon from '../components/ui/Icon.astro';
 import TornEdge from '../components/ui/TornEdge.astro';
-import Scribble from '../components/ui/Scribble.astro';
 import { getPage, getSettings } from '../lib/content';
 import { pageHref } from '../lib/site';
 import { fitStyle } from '../lib/fit';
@@ -30,11 +29,11 @@ const performerHref = pageHref(performers.requestUrl ?? `/contact/?topic=${encod
 <BaseLayout title="Booking & rentals" description={data.intro} image={data.heroPhoto.src} imageAlt={data.heroPhoto.alt}>
   <PageHero eyebrow="Hire & borrow" index="B2" title={data.title} intro={data.intro} photo={data.heroPhoto}>
     <div class="btn-row booking-hero__actions">
-      <a class="btn" href="#performers">
+      <a class="btn btn--ghost" href="#performers">
         <Icon name="microphone" />
         <span class="btn__label">Book a performer</span>
       </a>
-      <a class="btn btn--ghost" href="#rentals">
+      <a class="btn" href="#rentals">
         <Icon name="speaker" />
         <span class="btn__label">Rent gear</span>
       </a>
@@ -47,44 +46,21 @@ const performerHref = pageHref(performers.requestUrl ?? `/contact/?topic=${encod
         <p class="eyebrow"><span class="eyebrow__index">01</span><span>Live music for your event</span></p>
         <h2 class="booking__title display" id="performers-title" data-reveal="stutter" style={fitStyle(performers.title)}>{performers.title}</h2>
         <p class="lede">{performers.text}</p>
-        <p class="performers__free">
-          <Icon name="sparkle" />
-          <span>{performers.freeNote}</span>
-        </p>
         <a class="btn" href={performerHref}>
           <span class="btn__label">Request a performer</span>
           <Icon name="arrow-right" />
         </a>
       </div>
 
-      <!-- A riso-printed rate sheet, taped to the wall. -->
+      <!-- A riso-printed card, taped to the wall. No set prices: every booking is quoted. -->
       <div class="sheet" data-reveal>
         <span class="tape sheet__tape" aria-hidden="true"></span>
         <p class="sheet__head">
-          <span class="sheet__title display">Set prices</span>
-          <span class="sheet__sub">Paid events & venues · minimums</span>
+          <span class="sheet__title display">Pricing</span>
+          <span class="sheet__sub">Paid events &amp; venues</span>
         </p>
-        <table class="sheet__table">
-          <caption class="visually-hidden">Minimum performance fees by set length</caption>
-          <thead>
-            <tr>
-              <th scope="col">Set length</th>
-              <th scope="col">From</th>
-            </tr>
-          </thead>
-          <tbody>
-            {
-              performers.rates.map((rate) => (
-                <tr>
-                  <th scope="row">{rate.length}</th>
-                  <td class="display">{rate.price}</td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-        <p class="sheet__foot">Custom quotes for longer sets and multi-act nights</p>
-        <Scribble variant="circle" class="sheet__circle" color="var(--sun)" width={2.5} />
+        <p class="sheet__quote display">Let’s talk</p>
+        <p class="sheet__foot">Every booking is quoted on its own. Tell us the date, the venue and the set length.</p>
       </div>
     </div>
   </section>
@@ -148,24 +124,7 @@ const performerHref = pageHref(performers.requestUrl ?? `/contact/?topic=${encod
     container-type: inline-size;
   }
 
-  .performers__free {
-    display: flex;
-    gap: 0.7rem;
-    max-width: 48ch;
-    padding: 1rem 1.1rem;
-    border-left: 3px solid var(--peri);
-    background: color-mix(in srgb, var(--peri) 10%, transparent);
-    font-size: var(--step--1);
-    line-height: 1.6;
-  }
-
-  .performers__free :global(svg) {
-    flex: none;
-    margin-top: 0.2rem;
-    color: var(--peri);
-  }
-
-  /* Cobalt riso rate sheet with halftone texture. */
+  /* Cobalt riso card with halftone texture. */
   .sheet {
     position: relative;
     padding: 1.6rem 1.7rem 1.5rem;
@@ -212,42 +171,11 @@ const performerHref = pageHref(performers.requestUrl ?? `/contact/?topic=${encod
     color: #dde3ff;
   }
 
-  .sheet__table {
-    width: 100%;
-    margin-block: 0.6rem;
-  }
-
-  .sheet__table thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-  }
-
-  .sheet__table tr {
-    border-bottom: 1px dashed rgb(255 255 255 / 0.4);
-  }
-
-  .sheet__table th {
-    padding-block: 0.75rem;
-    font-weight: 600;
-    text-align: left;
-  }
-
-  .sheet__table td {
-    font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2.1rem);
+  .sheet__quote {
+    margin-block: 1.4rem 1.1rem;
+    font-size: clamp(2.1rem, 1.4rem + 3vw, 3.4rem);
     font-weight: 900;
-    line-height: 1;
-    text-align: right;
-  }
-
-  .sheet :global(.sheet__circle) {
-    position: absolute;
-    right: -1.4rem;
-    top: 5.2rem;
-    width: 9.5rem;
-    height: auto;
+    line-height: 0.95;
   }
 
   .rentals {

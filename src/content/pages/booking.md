@@ -8,16 +8,6 @@ heroPhoto:
 performers:
   title: Book our performers
   text: Our members play everything from acoustic sets to full bands. Tell us about your event and we'll match you with the right act.
-  freeNote: Free on-campus events can book a short set (around 10 minutes) for free, with honorariums appreciated. For longer sets (30+ minutes), food or refreshments are the bare minimum.
-  rates:
-    - length: Under 15 min
-      price: $50+
-    - length: 15–20 min
-      price: $100+
-    - length: 25–30 min
-      price: $200+
-    - length: 30+ min
-      price: Let's talk
   requestUrl: /contact/?topic=Artist%20bookings
 rentals:
   title: Rent equipment

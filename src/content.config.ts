@@ -303,8 +303,6 @@ const booking = defineCollection({
       performers: z.object({
         title: z.string(),
         text: z.string(),
-        freeNote: z.string(),
-        rates: z.array(z.object({ length: z.string(), price: z.string() })),
         requestUrl: optionalLink,
       }),
       rentals: z.object({
