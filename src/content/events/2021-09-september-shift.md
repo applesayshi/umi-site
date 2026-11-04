@@ -1,7 +1,7 @@
 ---
 title: September Soundcheck
 type: show
-start: 2026-09-25T18:00:00-07:00
+start: 2026-09-25 18:00
 end: ""
 venue: Lev Bukman Theatre, AMS Student Nest
 summary: Our first live event of the 2026/2027 school year!

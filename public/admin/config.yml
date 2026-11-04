@@ -68,16 +68,16 @@ collections:
       - label: Starts
         name: start
         widget: datetime
-        format: 'YYYY-MM-DDTHH:mm:ssZ'
+        format: 'YYYY-MM-DD HH:mm'
         date_format: 'MMM D, YYYY'
         time_format: 'h:mm A'
         picker_utc: false
-        hint: Times use your device's time zone, so enter them in Vancouver time.
+        hint: Enter Vancouver time. The site shows exactly the time you pick here.
       - label: Ends
         name: end
         widget: datetime
         required: false
-        format: 'YYYY-MM-DDTHH:mm:ssZ'
+        format: 'YYYY-MM-DD HH:mm'
         date_format: 'MMM D, YYYY'
         time_format: 'h:mm A'
         picker_utc: false

@@ -12,7 +12,7 @@ Read `README.md` (editing, launch, structure) and `DESIGN.md` (design system) be
 - Don't name a component prop `as`: astro check stops reading that component's `Props` interface.
 - Logos: `src/assets/brand/umi-logo.png` and `produceumi-logo.png` are generated from the club's originals (`UMI.PNG`, `PRODUCEUMI.PNG`) by `npm run brand`. Regenerate rather than hand-editing them.
 - Backdrop art: `src/assets/backdrops/*.png` are stencils generated from the club's art in `src/assets/Art/` by `npm run art`, and `ui/ArtBackdrop.astro` prints them into page backgrounds (see DESIGN.md › Backdrop art). The `Art` folder name is capitalised: keep import paths' case exact, because Netlify builds on a case-sensitive filesystem.
-- Dates display in Vancouver time via `src/lib/dates.ts`. Date-only fields are pinned to 12:00 UTC in the schema.
+- Dates display in Vancouver time via `src/lib/dates.ts`. Date-only fields are pinned to 12:00 UTC in the schema. Event `start`/`end` are stored as plain wall clock (`2026-11-25 16:30`, no seconds so YAML keeps them strings) and read through `vancouverDate()`, which ignores any zone offset an editor's device writes.
 - Motion must respect `prefers-reduced-motion`, and photo flashes stay rate-limited (see `src/scripts/reveal.ts`).
 - `compressHTML: true` is deliberate (Astro 7's JSX whitespace rules drop spaces around inline elements).
 - Scoped styles don't reach child components: use `.parent :global(.child-class)`.

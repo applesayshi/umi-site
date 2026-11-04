@@ -10,6 +10,7 @@
  */
 import { defineCollection, reference, type ImageFunction } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { vancouverDate } from './lib/dates';
 import { z } from 'astro/zod';
 import { DEPARTMENTS, EVENT_TYPES, SPONSOR_TIERS } from './lib/constants';
 
@@ -46,8 +47,9 @@ const events = defineCollection({
     z.object({
       title: z.string(),
       type: z.enum(EVENT_TYPES).default('show'),
-      start: z.coerce.date(),
-      end: z.preprocess(blank, z.coerce.date().optional()),
+      /* Times are read as Vancouver wall-clock time; see vancouverDate in src/lib/dates.ts. */
+      start: z.preprocess(vancouverDate, z.date()),
+      end: z.preprocess((value) => (blank(value) === undefined ? undefined : vancouverDate(value)), z.date().optional()),
       hideTime: z.boolean().default(false),
       venue: z.string(),
       address: optionalText,

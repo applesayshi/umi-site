@@ -1,8 +1,8 @@
 ---
 title: November Jam Session
 type: community
-start: 2026-11-25T16:30:00-08:00
-end: 2026-11-25T19:30:00-08:00
+start: 2026-11-25 16:30
+end: 2026-11-25 19:30
 hideTime: false
 venue: AMS Student Nest
 summary: Meet new people, play your favorite songs, and enjoy the experience

@@ -30,7 +30,7 @@ Press **Publish → Publish now** to save. The live site updates about a minute 
 
 - **Photos:** JPG or PNG, about 2400px on the long edge, under 3 MB. The site automatically makes small, fast versions for phones. Always fill in the photo **description** so screen-reader users know what's in it.
 - **Crop position:** where a photo is shown cropped (cards, prints, the film strip), the **Crop position** field under it shows the whole photo with a bright box for each shape the site uses. Drag the box over the part to keep; the dimmed part is cut off. **Centre** resets it.
-- **Times:** the time picker uses your device's time zone. Enter event times in Vancouver time.
+- **Times:** event times are Vancouver time, exactly as you pick them. The site ignores whatever time zone your device stamps on them, so a computer with out-of-date daylight-saving rules can no longer shift a show by an hour.
 - **Emphasis:** in the home page's big statement, wrap one word in `*asterisks*` to set it in bold capitals circled in marker.
 - **Long titles are fine:** headings shrink to fit their column, so a long word in an event or song title won't break mid-word.
 - **"Sample" stamps:** anything marked **Sample entry** shows a small orange "Sample" stamp on the site. That's placeholder content shipped with the site; replace it, then switch the toggle off (or delete the entry). In the Events list, use **Filter by → Sample entries to replace**.
