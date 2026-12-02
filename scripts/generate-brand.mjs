@@ -215,7 +215,9 @@ async function redrawUmiLogo() {
 }
 
 async function redrawProduceLogo() {
-  const { L, W, H } = await luminanceMap('PRODUCEUMI.PNG', 2.5, 1.3);
+  // The source sits small on its page, so it is upscaled further than the UMI mark; the blur then
+  // threshold smooths the enlarged edges, which suits this hand-drawn lettering.
+  const { L, W, H } = await luminanceMap('PRODUCEUMI.PNG', 4, 2.2);
   const rgba = Buffer.alloc(W * H * 4, 255);
   for (let i = 0, q = 0; i < L.length; i++, q += 4) rgba[q + 3] = Math.round(smoothstep(0.18, 0.42, L[i]) * 255);
   await writeLogo(rgba, W, H, 'produceumi-logo.png');
@@ -334,9 +336,9 @@ async function produceOgSvg(W, H) {
   <ellipse cx="${W - 160}" cy="${H - 80}" rx="320" ry="160" fill="${INK.orange}" opacity="0.22" filter="url(#field)"/>
   <image x="${left}" y="${top}" width="${logoWidth}" height="${logoHeight}" filter="url(#glow)" opacity="0.5" xlink:href="${dataUri(logo)}"/>
   <image x="${left}" y="${top}" width="${logoWidth}" height="${logoHeight}" xlink:href="${dataUri(logo)}"/>
-  <text x="644" y="258" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" font-size="18" letter-spacing="3.5" fill="${INK.orange}">A UMI WORKSHOP</text>
+  <text x="644" y="258" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" font-size="18" letter-spacing="3.5" fill="${INK.orange}">UBC'S STUDENT-RUN RECORD LABEL</text>
   <text x="640" y="322" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="44" fill="${INK.chalk}">Songs by UBC students,</text>
-  <text x="640" y="376" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="44" fill="${INK.peri}">produced with UMI.</text>
+  <text x="640" y="376" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="44" fill="${INK.peri}">released with UMI.</text>
   <text x="644" y="440" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" font-size="18" letter-spacing="3" fill="${INK.mist}">( write ) — ( record ) — ( release )</text>
   <g>${glitchStrip(H - 22, W, 22, 9)}</g>
   <rect width="${W}" height="${H}" filter="url(#grain)" opacity="0.07"/>
